@@ -131,11 +131,11 @@ class AlignedIndentFilter:
             with offset(self, offset_):
                 self._process(sgroup)
 
-    def _process(self, tlist):
+    def _process(self, tlist: sql.TokenList) -> None:
         func_name = f'_process_{type(tlist).__name__}'
         func = getattr(self, func_name.lower(), self._process_default)
         func(tlist)
 
-    def process(self, stmt):
+    def process(self, stmt: sql.Statement) -> sql.Statement:
         self._process(stmt)
         return stmt
