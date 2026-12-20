@@ -546,7 +546,7 @@ class Identifier(NameAliasMixin, TokenList):
         _, ordering = self.token_next_by(t=T.Keyword.Order)
         return ordering.normalized if ordering else None
 
-    def get_array_indices(self):
+    def get_array_indices(self) -> Iterator[list[Token]]:
         """Returns an iterator of index token lists"""
 
         for token in self.tokens:
@@ -558,7 +558,7 @@ class Identifier(NameAliasMixin, TokenList):
 class IdentifierList(TokenList):
     """A list of :class:`~sqlparse.sql.Identifier`\'s."""
 
-    def get_identifiers(self):
+    def get_identifiers(self) -> Iterator[Token]:
         """Returns the identifiers.
 
         Whitespaces and punctuations are not included in this generator.
@@ -581,7 +581,7 @@ class Parenthesis(TokenList):
     M_CLOSE = T.Punctuation, ')'
 
     @property
-    def _groupable_tokens(self):
+    def _groupable_tokens(self) -> list[Token]:
         return self.tokens[1:-1]
 
 
