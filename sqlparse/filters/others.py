@@ -5,6 +5,8 @@
 # This module is part of python-sqlparse and is released under
 # the BSD License: https://opensource.org/licenses/BSD-3-Clause
 
+from __future__ import annotations
+
 import re
 
 from sqlparse import sql
@@ -15,7 +17,7 @@ from sqlparse.utils import split_unquoted_newlines
 class StripCommentsFilter:
 
     @staticmethod
-    def _process(tlist):
+    def _process(tlist: sql.TokenList) -> None:
         def get_next_comment(idx=-1):
             # TODO(andi) Comment types should be unified, see related issue38
             return tlist.token_next_by(i=sql.Comment, t=T.Comment, idx=idx)
@@ -75,7 +77,7 @@ class StripCommentsFilter:
             # "SQL-Hint" and has to be skipped
             tidx, token = get_next_comment(idx=tidx)
 
-    def process(self, stmt):
+    def process(self, stmt: sql.TokenList) -> sql.TokenList:
         [self.process(sgroup) for sgroup in stmt.get_sublists()]
         StripCommentsFilter._process(stmt)
         return stmt
