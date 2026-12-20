@@ -5,6 +5,8 @@
 # This module is part of python-sqlparse and is released under
 # the BSD License: https://opensource.org/licenses/BSD-3-Clause
 
+from __future__ import annotations
+
 import re
 
 from sqlparse import sql
@@ -111,7 +113,7 @@ class StripWhitespaceFilter:
             #     tlist.insert_after(token, sql.Token(T.Whitespace, ' '))
         return self._stripws_default(tlist)
 
-    def _stripws_parenthesis(self, tlist):
+    def _stripws_parenthesis(self, tlist: sql.TokenList) -> None:
         # Grouping keeps the brackets as first and last token. Don't rely on
         # that for malformed input, the indexing below would fail otherwise.
         if not (len(tlist.tokens) >= 2
@@ -128,7 +130,7 @@ class StripWhitespaceFilter:
                 tlist.tokens[-2].tokens.pop(-1)
         self._stripws_default(tlist)
 
-    def process(self, stmt, depth=0):
+    def process(self, stmt: sql.TokenList, depth: int = 0) -> sql.TokenList:
         [self.process(sgroup, depth + 1) for sgroup in stmt.get_sublists()]
         self._stripws(stmt)
         if depth == 0 and stmt.tokens and stmt.tokens[-1].is_whitespace:
