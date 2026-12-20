@@ -5,6 +5,10 @@
 # This module is part of python-sqlparse and is released under
 # the BSD License: https://opensource.org/licenses/BSD-3-Clause
 
+from __future__ import annotations
+
+from collections.abc import Iterable, Iterator
+
 from sqlparse import sql
 from sqlparse import tokens as T
 
@@ -48,7 +52,7 @@ class StatementSplitter:
             return 1
         return None
 
-    def _handle_closing_keyword(self, unified):
+    def _handle_closing_keyword(self, unified: str) -> int:
         """Handle closing keywords for blocks"""
         if unified == 'END IF':
             if self._block_stack and self._block_stack[-1] == 'IF':
@@ -77,7 +81,7 @@ class StatementSplitter:
             return -1
         return 0
 
-    def _change_splitlevel(self, ttype, value):
+    def _change_splitlevel(self, ttype: T._TokenType, value: str) -> int:
         """Get the new split level (increase, decrease or remain equal)"""
 
         # Semicolon resets unconfirmed loop starters
@@ -148,7 +152,9 @@ class StatementSplitter:
         # Handle closing keywords
         return self._handle_closing_keyword(unified)
 
-    def process(self, stream):
+    def process(
+        self, stream: Iterable[tuple[T._TokenType, str]]
+    ) -> Iterator[sql.Statement]:
         """Process the stream"""
         EOS_TTYPE = T.Whitespace, T.Comment.Single
 
