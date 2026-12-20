@@ -368,8 +368,14 @@ class TokenList(Token):
         start = start if isinstance(start, int) else self.token_index(start)
         return start + self.tokens[start:].index(token)
 
-    def group_tokens(self, grp_cls, start, end, include_end=True,
-                     extend=False):
+    def group_tokens(
+        self,
+        grp_cls,
+        start,
+        end: int,
+        include_end: bool = True,
+        extend: bool = False,
+    ) -> TokenList:
         """Replace tokens by an instance of *grp_cls*."""
         start_idx = start
         start = self.tokens[start_idx]
@@ -398,14 +404,19 @@ class TokenList(Token):
 
         return grp
 
-    def insert_before(self, where, token):
+    def insert_before(self, where: int | Token, token):
         """Inserts *token* before *where*."""
         if not isinstance(where, int):
             where = self.token_index(where)
         token.parent = self
         self.tokens.insert(where, token)
 
-    def insert_after(self, where, token, skip_ws=True):
+    def insert_after(
+        self,
+        where: int | Token,
+        token,
+        skip_ws: bool = True,
+    ) -> None:
         """Inserts *token* after *where*."""
         if not isinstance(where, int):
             where = self.token_index(where)
