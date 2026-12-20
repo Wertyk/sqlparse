@@ -177,7 +177,7 @@ class TokenList(Token):
         super().__init__(None, ''.join(token.value for token in self.tokens))
         self.is_group = True
 
-    def __str__(self):
+    def __str__(self) -> str:
         return ''.join(token.value for token in self.flatten())
 
     # weird bug
