@@ -5,11 +5,16 @@
 # This module is part of python-sqlparse and is released under
 # the BSD License: https://opensource.org/licenses/BSD-3-Clause
 
+from __future__ import annotations
+
 import itertools
 import re
 from collections import deque
 from contextlib import contextmanager
+from typing import TYPE_CHECKING, Callable
 
+if TYPE_CHECKING:
+    from sqlparse.sql import TokenList
 _UNQUOTED_TEXT = re.compile(r'[^\r\n\'"]+')
 # Content of a quoted string. A backslash escapes the next character,
 # except for a newline.
@@ -19,7 +24,7 @@ _STRING_CONTENT = {
 }
 
 
-def split_unquoted_newlines(stmt):
+def split_unquoted_newlines(stmt: object) -> list[str]:
     """Split a string on all unquoted newlines.
 
     Unlike str.splitlines(), this will ignore CR/LF/CR+LF if the requisite
@@ -55,7 +60,7 @@ def split_unquoted_newlines(stmt):
     return lines
 
 
-def remove_quotes(val):
+def remove_quotes(val: str | None):
     """Helper that removes surrounding quotes from strings."""
     if val is None:
         return
@@ -64,14 +69,14 @@ def remove_quotes(val):
     return val
 
 
-def recurse(*cls):
+def recurse(*cls: type) -> Callable[[Callable[..., None]], Callable[..., None]]:
     """Function decorator to help with recursion
 
     :param cls: Classes to not recurse over
     :return: function
     """
-    def wrap(f):
-        def wrapped_f(tlist):
+    def wrap(f: Callable[..., None]) -> Callable[..., None]:
+        def wrapped_f(tlist: TokenList) -> None:
             for sgroup in tlist.get_sublists():
                 if not isinstance(sgroup, cls):
                     wrapped_f(sgroup)
