@@ -11,14 +11,16 @@
 
 """Tokens"""
 
+from __future__ import annotations
+
 
 class _TokenType(tuple):
     parent = None
 
-    def __contains__(self, item):
+    def __contains__(self, item) -> bool:
         return item is not None and (self is item or item[:len(self)] == self)
 
-    def __getattr__(self, name):
+    def __getattr__(self, name: str):
         # don't mess with dunder
         if name.startswith('__'):
             return super().__getattr__(self, name)
@@ -27,7 +29,7 @@ class _TokenType(tuple):
         new.parent = self
         return new
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         # self can be False only if its the `root` i.e. Token itself
         return 'Token' + ('.' if self else '') + '.'.join(self)
 
