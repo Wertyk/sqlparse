@@ -13,6 +13,7 @@ import re
 
 from collections.abc import Iterator
 from collections.abc import Callable
+from collections.abc import Iterable
 
 from sqlparse import tokens as T
 from sqlparse.utils import imt, remove_quotes
@@ -287,16 +288,42 @@ class TokenList(Token):
                         or (skip_cm and imt(tk, t=T.Comment, i=Comment)))
         return self._token_matching(matcher)[1]
 
-    def token_next_by(self, i=None, m=None, t=None, idx=-1, end=None):
+    def token_next_by(
+        self,
+        i: type[Token] | tuple[type[Token], ...] | None = None,
+        m: tuple[T._TokenType | None, str | Iterable[str] | None]
+        | tuple[T._TokenType | None, str | Iterable[str] | None, bool]
+        | list[
+            tuple[T._TokenType | None, str | Iterable[str] | None]
+            | tuple[T._TokenType | None, str | Iterable[str] | None, bool]
+        ]
+        | None = None,
+        t: T._TokenType
+        | list[T._TokenType]
+        | tuple[T._TokenType, ...]
+        | None = None,
+        idx=-1,
+        end: int | None = None,
+    ):
         idx += 1
         return self._token_matching(lambda tk: imt(tk, i, m, t), idx, end)
 
-    def token_not_matching(self, funcs, idx):
+    def token_not_matching(
+        self,
+        funcs,
+        idx: int,
+    ) -> tuple[int, Token] | tuple[None, None]:
         funcs = (funcs,) if not isinstance(funcs, (list, tuple)) else funcs
         funcs = [lambda tk, func=func: not func(tk) for func in funcs]
         return self._token_matching(funcs, idx)
 
-    def token_matching(self, funcs, idx):
+    def token_matching(
+        self,
+        funcs: Callable[[Token], bool]
+        | list[Callable[[Token], bool]]
+        | tuple[Callable[[Token], bool], ...],
+        idx: int,
+    ) -> Token | None:
         return self._token_matching(funcs, idx)[1]
 
     def token_prev(
