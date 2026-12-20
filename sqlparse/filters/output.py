@@ -5,6 +5,10 @@
 # This module is part of python-sqlparse and is released under
 # the BSD License: https://opensource.org/licenses/BSD-3-Clause
 
+from __future__ import annotations
+
+from collections.abc import Generator, Iterable
+
 from sqlparse import sql
 from sqlparse import tokens as T
 
@@ -32,7 +36,9 @@ class OutputFilter:
 
 
 class OutputPythonFilter(OutputFilter):
-    def _process(self, stream, varname, has_nl):
+    def _process(
+        self, stream: Iterable[sql.Token], varname: str, has_nl: bool
+    ) -> Generator[sql.Token, None, None]:
         # SQL query assignation to varname
         if self.count > 1:
             yield sql.Token(T.Whitespace, '\n')
@@ -80,7 +86,9 @@ class OutputPythonFilter(OutputFilter):
 class OutputPHPFilter(OutputFilter):
     varname_prefix = '$'
 
-    def _process(self, stream, varname, has_nl):
+    def _process(
+        self, stream: Iterable[sql.Token], varname: str, has_nl: bool
+    ) -> Generator[sql.Token, None, None]:
         # SQL query assignation to varname (quote header)
         if self.count > 1:
             yield sql.Token(T.Whitespace, '\n')
