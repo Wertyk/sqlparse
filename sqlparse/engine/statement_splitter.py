@@ -5,6 +5,10 @@
 # This module is part of python-sqlparse and is released under
 # the BSD License: https://opensource.org/licenses/BSD-3-Clause
 
+from __future__ import annotations
+
+from typing import List, Optional
+
 from sqlparse import sql
 from sqlparse import tokens as T
 
@@ -12,22 +16,22 @@ from sqlparse import tokens as T
 class StatementSplitter:
     """Filter that split stream at individual statements"""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self._reset()
 
-    def _reset(self):
+    def _reset(self) -> None:
         """Set the filter attributes to its default values"""
-        self._block_stack = []
-        self._parenthesis_level = 0
-        self._unconfirmed_start = None
-        self._is_create = False
-        self._seen_begin = False
+        self._block_stack: List[str] = []
+        self._parenthesis_level: int = 0
+        self._unconfirmed_start: Optional[str] = None
+        self._is_create: bool = False
+        self._seen_begin: bool = False
 
-        self.consume_ws = False
-        self.tokens = []
-        self.level = 0
+        self.consume_ws: bool = False
+        self.tokens: List[sql.Token] = []
+        self.level: int = 0
 
-    def _handle_nested_block(self, unified):
+    def _handle_nested_block(self, unified: str) -> Optional[int]:
         """Check for nested loop or control structures inside a block"""
         if unified == 'FOR':
             self._unconfirmed_start = 'FOR'
