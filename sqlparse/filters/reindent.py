@@ -147,7 +147,7 @@ class ReindentFilter:
         func = getattr(self, func_name.lower(), self._process_default)
         func(tlist)
 
-    def _process_where(self, tlist):
+    def _process_where(self, tlist: sql.TokenList) -> None:
         tidx, token = tlist.token_next_by(m=(T.Keyword, 'WHERE'))
         if not token:
             return
@@ -156,7 +156,7 @@ class ReindentFilter:
         with indent(self):
             self._process_default(tlist)
 
-    def _process_parenthesis(self, tlist):
+    def _process_parenthesis(self, tlist: sql.TokenList) -> None:
         ttypes = T.Keyword.DML, T.Keyword.DDL
         _, is_dml_dll = tlist.token_next_by(t=ttypes)
         fidx, first = tlist.token_next_by(m=sql.Parenthesis.M_OPEN)
@@ -168,7 +168,7 @@ class ReindentFilter:
             with offset(self, self._get_offset(first) + 1):
                 self._process_default(tlist, not is_dml_dll)
 
-    def _process_function(self, tlist):
+    def _process_function(self, tlist: sql.TokenList) -> None:
         self._last_func = tlist[0]
         self._process_default(tlist)
 
