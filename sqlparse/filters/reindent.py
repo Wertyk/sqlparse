@@ -7,6 +7,8 @@
 
 from __future__ import annotations
 
+from typing import Optional
+
 from sqlparse import sql
 from sqlparse import tokens as T
 from sqlparse.utils import indent, offset
@@ -86,16 +88,16 @@ class ReindentFilter:
             node = parent
         return length
 
-    def _get_offset(self, token):
+    def _get_offset(self, token: sql.Token) -> int:
         # Now take current offset into account and return relative offset.
         return self._current_line_len(token) - len(self.char * self.leading_ws)
 
-    def nl(self, offset=0):
+    def nl(self, offset: int = 0) -> sql.Token:
         return sql.Token(
             T.Whitespace,
             self.n + self.char * max(0, self.leading_ws + offset))
 
-    def _next_token(self, tlist, idx=-1):
+    def _next_token(self, tlist: sql.TokenList, idx: Optional[int] = -1):
         split_words = ('FROM', 'STRAIGHT_JOIN$', 'JOIN$', 'AND', 'OR',
                        'GROUP BY', 'ORDER BY', 'UNION', 'VALUES',
                        'SET', 'BETWEEN', 'EXCEPT', 'HAVING', 'LIMIT')
