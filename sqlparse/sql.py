@@ -14,6 +14,7 @@ import re
 from collections.abc import Iterator
 from collections.abc import Callable
 from collections.abc import Iterable
+from typing import Optional
 
 from sqlparse import tokens as T
 from sqlparse.utils import imt, remove_quotes
@@ -522,18 +523,18 @@ class Identifier(NameAliasMixin, TokenList):
     Identifiers may have aliases or typecasts.
     """
 
-    def is_wildcard(self):
+    def is_wildcard(self) -> bool:
         """Return ``True`` if this identifier contains a wildcard."""
         _, token = self.token_next_by(t=T.Wildcard)
         return token is not None
 
-    def get_typecast(self):
+    def get_typecast(self) -> Optional[str]:
         """Returns the typecast or ``None`` of this object as a string."""
         midx, marker = self.token_next_by(m=(T.Punctuation, '::'))
         nidx, next_ = self.token_next(midx, skip_ws=False)
         return next_.value if next_ else None
 
-    def get_ordering(self):
+    def get_ordering(self) -> Optional[str]:
         """Returns the ordering or ``None`` as uppercase string."""
         _, ordering = self.token_next_by(t=T.Keyword.Order)
         return ordering.normalized if ordering else None
