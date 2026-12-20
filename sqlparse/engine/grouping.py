@@ -427,7 +427,7 @@ def group_order(tlist: sql.TokenList) -> None:
 
 
 @recurse()
-def align_comments(tlist):
+def align_comments(tlist: sql.TokenList) -> None:
     tidx, token = tlist.token_next_by(i=sql.Comment)
     while token:
         pidx, prev_ = tlist.token_prev(tidx)
@@ -437,7 +437,7 @@ def align_comments(tlist):
         tidx, token = tlist.token_next_by(i=sql.Comment, idx=tidx)
 
 
-def group_values(tlist):
+def group_values(tlist: sql.TokenList) -> None:
     tidx, token = tlist.token_next_by(m=(T.Keyword, 'VALUES'))
     start_idx = tidx
     end_idx = -1
@@ -449,7 +449,7 @@ def group_values(tlist):
         tlist.group_tokens(sql.Values, start_idx, end_idx, extend=True)
 
 
-def group(stmt):
+def group(stmt: sql.Statement) -> sql.Statement:
     for func in [
         group_comments,
 
