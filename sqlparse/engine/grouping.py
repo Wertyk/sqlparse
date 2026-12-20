@@ -7,6 +7,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 from sqlparse import sql
 from sqlparse import tokens as T
 from sqlparse.exceptions import SQLParseError
@@ -485,7 +487,7 @@ def group(stmt: sql.Statement) -> sql.Statement:
     return stmt
 
 
-def _is_delimiter(tlist, token):
+def _is_delimiter(tlist: sql.TokenList, token: sql.Token | None) -> bool:
     """Return True if token opens or closes tlist itself.
 
     Groups created by _group_matching() start and end with their delimiters
@@ -498,14 +500,16 @@ def _is_delimiter(tlist, token):
             and (token is tlist.tokens[0] or token is tlist.tokens[-1]))
 
 
-def _group(tlist, cls, match,
-           valid_prev=lambda t: True,
-           valid_next=lambda t: True,
+def _group(tlist: sql.TokenList,
+           cls: type[sql.TokenList],
+           match: Callable[[sql.Token], bool],
+           valid_prev: Callable[[sql.Token | None], bool] = lambda t: True,
+           valid_next: Callable[[sql.Token | None], bool] = lambda t: True,
            post=None,
-           extend=True,
-           recurse=True,
-           depth=0
-           ):
+           extend: bool = True,
+           recurse: bool = True,
+           depth: int = 0
+           ) -> None:
     """Groups together tokens that are joined by a middle token. i.e. x < y"""
     if MAX_GROUPING_DEPTH is not None and depth > MAX_GROUPING_DEPTH:
         raise SQLParseError(
