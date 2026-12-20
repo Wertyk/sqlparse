@@ -91,15 +91,15 @@ def group_parenthesis(tlist: sql.TokenList) -> None:
     _group_matching(tlist, sql.Parenthesis)
 
 
-def group_case(tlist):
+def group_case(tlist: sql.TokenList) -> None:
     _group_matching(tlist, sql.Case)
 
 
-def group_if(tlist):
+def group_if(tlist: sql.TokenList) -> None:
     _group_matching(tlist, sql.If)
 
 
-def group_for(tlist):
+def group_for(tlist: sql.TokenList) -> None:
     _group_matching(tlist, sql.For)
 
 
