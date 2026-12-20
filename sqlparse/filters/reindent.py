@@ -275,7 +275,7 @@ class ReindentFilter:
                                        self.nl(self._get_offset(token)))
             tidx, token = tlist.token_next_by(i=sql.Parenthesis, idx=tidx)
 
-    def _process_default(self, tlist, stmts=True):
+    def _process_default(self, tlist: sql.TokenList, stmts: bool = True) -> None:
         self._split_statements(tlist) if stmts else None
         self._split_kwds(tlist)
         for sgroup in tlist.get_sublists():
