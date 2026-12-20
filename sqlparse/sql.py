@@ -299,7 +299,12 @@ class TokenList(Token):
     def token_matching(self, funcs, idx):
         return self._token_matching(funcs, idx)[1]
 
-    def token_prev(self, idx, skip_ws=True, skip_cm=False):
+    def token_prev(
+        self,
+        idx: int | None,
+        skip_ws: bool = True,
+        skip_cm: bool = False,
+    ):
         """Returns the previous token relative to *idx*.
 
         If *skip_ws* is ``True`` (the default) whitespace tokens are ignored.
@@ -309,7 +314,13 @@ class TokenList(Token):
         return self.token_next(idx, skip_ws, skip_cm, _reverse=True)
 
     # TODO: May need to re-add default value to idx
-    def token_next(self, idx, skip_ws=True, skip_cm=False, _reverse=False):
+    def token_next(
+        self,
+        idx: int | None,
+        skip_ws: bool = True,
+        skip_cm: bool = False,
+        _reverse: bool = False,
+    ):
         """Returns the next token relative to *idx*.
 
         If *skip_ws* is ``True`` (the default) whitespace tokens are ignored.
@@ -325,7 +336,7 @@ class TokenList(Token):
                         or (skip_cm and imt(tk, t=T.Comment, i=Comment)))
         return self._token_matching(matcher, idx, reverse=_reverse)
 
-    def token_index(self, token, start=0):
+    def token_index(self, token: Token, start: int | Token = 0) -> int:
         """Return list index of token."""
         start = start if isinstance(start, int) else self.token_index(start)
         return start + self.tokens[start:].index(token)
