@@ -5,7 +5,10 @@
 # This module is part of python-sqlparse and is released under
 # the BSD License: https://opensource.org/licenses/BSD-3-Clause
 
+from __future__ import annotations
+
 import re
+from collections.abc import Iterable, Iterator
 
 from sqlparse import sql
 from sqlparse import tokens as T
@@ -17,11 +20,13 @@ class RightMarginFilter:
         # sql.TypeCast, sql.Identifier, sql.Alias,
     )
 
-    def __init__(self, width=79):
+    def __init__(self, width: int = 79) -> None:
         self.width = width
         self.line = ''
 
-    def _process(self, group, stream):
+    def _process(
+        self, group: sql.TokenList, stream: Iterable[sql.TokenList]
+    ) -> Iterator[sql.Token]:
         for token in stream:
             if token.is_whitespace and '\n' in token.value:
                 if token.value.endswith('\n'):
@@ -43,7 +48,7 @@ class RightMarginFilter:
                 self.line += val
             yield token
 
-    def process(self, group):
+    def process(self, group: sql.TokenList) -> None:
         # return
         # group.tokens = self._process(group, group.tokens)
         raise NotImplementedError
