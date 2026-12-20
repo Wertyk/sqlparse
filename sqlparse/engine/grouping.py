@@ -319,7 +319,7 @@ def group_operator(tlist: sql.TokenList) -> None:
            valid_prev, valid_next, post, extend=False)
 
 
-def group_identifier_list(tlist):
+def group_identifier_list(tlist: sql.TokenList) -> None:
     m_role = T.Keyword, ('null', 'role')
     sqlcls = (sql.Function, sql.Case, sql.Identifier, sql.Comparison,
               sql.IdentifierList, sql.Operation)
@@ -341,7 +341,7 @@ def group_identifier_list(tlist):
 
 
 @recurse(sql.Comment)
-def group_comments(tlist):
+def group_comments(tlist: sql.TokenList) -> None:
     tidx, token = tlist.token_next_by(t=T.Comment)
     while token:
         eidx, end = tlist.token_not_matching(
@@ -359,7 +359,7 @@ def group_comments(tlist):
 
 
 @recurse(sql.Where)
-def group_where(tlist):
+def group_where(tlist: sql.TokenList) -> None:
     tidx, token = tlist.token_next_by(m=sql.Where.M_OPEN)
     while token:
         eidx, end = tlist.token_next_by(m=sql.Where.M_CLOSE, idx=tidx)
