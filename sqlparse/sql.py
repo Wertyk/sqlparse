@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 
 from collections.abc import Iterator
+from collections.abc import Callable
 
 from sqlparse import tokens as T
 from sqlparse.utils import imt, remove_quotes
@@ -238,10 +239,18 @@ class TokenList(Token):
                 yield token
 
     @property
-    def _groupable_tokens(self):
+    def _groupable_tokens(self) -> list[Token]:
         return self.tokens
 
-    def _token_matching(self, funcs, start=0, end=None, reverse=False):
+    def _token_matching(
+        self,
+        funcs: Callable[[Token], bool]
+        | list[Callable[[Token], bool]]
+        | tuple[Callable[[Token], bool], ...],
+        start: int | None = 0,
+        end: int | None = None,
+        reverse: bool = False,
+    ):
         """next token that match functions"""
         if start is None:
             return None
@@ -263,7 +272,7 @@ class TokenList(Token):
                     return idx, token
         return None, None
 
-    def token_first(self, skip_ws=True, skip_cm=False):
+    def token_first(self, skip_ws: bool = True, skip_cm: bool = False) -> Token | None:
         """Returns the first child token.
 
         If *skip_ws* is ``True`` (the default), whitespace
