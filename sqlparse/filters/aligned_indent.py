@@ -24,14 +24,14 @@ class AlignedIndentFilter:
                    'UNION', 'VALUES',
                    'SET', 'BETWEEN', 'EXCEPT')
 
-    def __init__(self, char=' ', n='\n'):
+    def __init__(self, char: str = ' ', n: str = '\n') -> None:
         self.n = n
         self.offset = 0
         self.indent = 0
         self.char = char
         self._max_kwd_len = len('select')
 
-    def nl(self, offset=1):
+    def nl(self, offset: int | str = 1) -> sql.Token:
         # offset = 1 represent a single space after SELECT
         offset = -len(offset) if not isinstance(offset, int) else offset
         # add two for the space and parenthesis
@@ -40,7 +40,7 @@ class AlignedIndentFilter:
         return sql.Token(T.Whitespace, self.n + self.char * (
             self._max_kwd_len + offset + indent + self.offset))
 
-    def _process_statement(self, tlist):
+    def _process_statement(self, tlist: sql.TokenList) -> None:
         if len(tlist.tokens) > 0 and tlist.tokens[0].is_whitespace \
                 and self.indent == 0:
             tlist.tokens.pop(0)
