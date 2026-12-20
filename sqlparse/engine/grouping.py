@@ -5,6 +5,8 @@
 # This module is part of python-sqlparse and is released under
 # the BSD License: https://opensource.org/licenses/BSD-3-Clause
 
+from __future__ import annotations
+
 from sqlparse import sql
 from sqlparse import tokens as T
 from sqlparse.exceptions import SQLParseError
@@ -28,7 +30,11 @@ _DELIMITED_GROUPS = (sql.Parenthesis, sql.SquareBrackets, sql.Case,
                      sql.If, sql.For, sql.Begin)
 
 
-def _group_matching(tlist, cls, depth=0):
+def _group_matching(tlist: sql.TokenList,
+                   cls: type[sql.Parenthesis] | type[sql.SquareBrackets]
+                   | type[sql.Case] | type[sql.If] | type[sql.For]
+                   | type[sql.Begin],
+                   depth: int = 0) -> None:
     """Groups Tokens that have beginning and end."""
     if MAX_GROUPING_DEPTH is not None and depth > MAX_GROUPING_DEPTH:
         raise SQLParseError(
@@ -77,11 +83,11 @@ def _group_matching(tlist, cls, depth=0):
             tidx_offset += close_idx - open_idx
 
 
-def group_brackets(tlist):
+def group_brackets(tlist: sql.TokenList) -> None:
     _group_matching(tlist, sql.SquareBrackets)
 
 
-def group_parenthesis(tlist):
+def group_parenthesis(tlist: sql.TokenList) -> None:
     _group_matching(tlist, sql.Parenthesis)
 
 
