@@ -591,7 +591,7 @@ class SquareBrackets(TokenList):
     M_CLOSE = T.Punctuation, ']'
 
     @property
-    def _groupable_tokens(self):
+    def _groupable_tokens(self) -> list[Token]:
         return self.tokens[1:-1]
 
 
@@ -615,11 +615,11 @@ class Comparison(TokenList):
     """A comparison used for example in WHERE clauses."""
 
     @property
-    def left(self):
+    def left(self) -> Token:
         return self.tokens[0]
 
     @property
-    def right(self):
+    def right(self) -> Token:
         return self.tokens[-1]
 
 
