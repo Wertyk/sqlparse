@@ -15,6 +15,7 @@ from collections.abc import Iterator
 from collections.abc import Callable
 from collections.abc import Iterable
 from typing import Optional
+from typing import TextIO
 
 from sqlparse import tokens as T
 from sqlparse.utils import imt, remove_quotes
@@ -192,13 +193,19 @@ class TokenList(Token):
     def __iter__(self):
         return iter(self.tokens)
 
-    def __getitem__(self, item):
+    def __getitem__(self, item: int | slice):
         return self.tokens[item]
 
-    def _get_repr_name(self):
+    def _get_repr_name(self) -> str:
         return type(self).__name__
 
-    def _pprint_tree(self, max_depth=None, depth=0, f=None, _pre=''):
+    def _pprint_tree(
+        self,
+        max_depth: int | None = None,
+        depth: int = 0,
+        f: TextIO | None = None,
+        _pre: str = '',
+    ) -> None:
         """Pretty-print the object tree."""
         token_count = len(self.tokens)
         for idx, token in enumerate(self.tokens):
