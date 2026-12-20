@@ -17,6 +17,8 @@ Why does this file exist, and why not put this in __main__?
   Also see (1) from http://click.pocoo.org/5/setuptools/#setuptools-integration
 """
 
+from __future__ import annotations
+
 import argparse
 import sys
 from io import TextIOWrapper
@@ -27,7 +29,7 @@ from sqlparse.exceptions import SQLParseError
 
 # TODO: Add CLI Tests
 # TODO: Simplify formatter by using argparse `type` arguments
-def create_parser():
+def create_parser() -> argparse.ArgumentParser:
     _CASE_CHOICES = ['upper', 'lower', 'capitalize']
 
     parser = argparse.ArgumentParser(
@@ -163,13 +165,13 @@ def create_parser():
     return parser
 
 
-def _error(msg):
+def _error(msg: str) -> int:
     """Print msg and optionally exit with return code exit_."""
     sys.stderr.write(f'[ERROR] {msg}\n')
     return 1
 
 
-def _process_file(filename, args):
+def _process_file(filename: str, args: argparse.Namespace) -> int:
     """Process a single file with the given formatting options.
 
     Returns 0 on success, 1 on error.
