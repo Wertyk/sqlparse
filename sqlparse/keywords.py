@@ -5,6 +5,8 @@
 # This module is part of python-sqlparse and is released under
 # the BSD License: https://opensource.org/licenses/BSD-3-Clause
 
+from __future__ import annotations
+
 import re
 from bisect import bisect_left
 from collections import defaultdict
@@ -54,13 +56,17 @@ class DelimitedSpans:
 
     __slots__ = ('_closers', 'openers')
 
-    def __init__(self, openers, closers):
+    def __init__(
+        self,
+        openers: dict[int, tuple[int, str, tokens._TokenType]],
+        closers: dict[str, tuple[list[int], list[int]]],
+    ) -> None:
         #: start offset -> (offset behind the opener, tag, token type)
         self.openers = openers
         #: tag -> ([closer start, ...], [closer end, ...]), both ascending
         self._closers = closers
 
-    def resolve(self, pos):
+    def resolve(self, pos: int) -> tuple[int, tokens._TokenType] | None:
         """Return ``(end offset, token type)`` for the span opening at
         `pos`, or None if its closing delimiter is missing -- just as a
         regex that never finds its closing delimiter fails to match.
@@ -76,7 +82,7 @@ class DelimitedSpans:
 _NO_SPANS = DelimitedSpans({}, {})
 
 
-def find_delimited_spans(text):
+def find_delimited_spans(text: str) -> DelimitedSpans:
     """Locate the delimiters of dollar-quoted literals and multiline
     comments in `text` and return them as a :class:`DelimitedSpans`.
     """
