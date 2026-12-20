@@ -225,7 +225,7 @@ def _process_file(filename: str, args: argparse.Namespace) -> int:
     return 0
 
 
-def main(args=None):
+def main(args=None) -> int:
     parser = create_parser()
     args = parser.parse_args(args)
 
