@@ -6,14 +6,18 @@
 # the BSD License: https://opensource.org/licenses/BSD-3-Clause
 
 """SQL Lexer"""
+from __future__ import annotations
+
 import re
 
 # This code is based on the SqlLexer in pygments.
 # http://pygments.org/
 # It's separated from the rest of pygments to increase performance
 # and to allow some customizations.
+from collections.abc import Iterator
 from io import TextIOBase
 from threading import Lock
+from typing import IO, Optional, Tuple
 
 from sqlparse import keywords, tokens
 from sqlparse.utils import consume
@@ -103,7 +107,9 @@ class Lexer:
         else:
             return tokens.Name, value
 
-    def get_tokens(self, text, encoding=None):
+    def get_tokens(
+        self, text, encoding: Optional[str] = None
+    ) -> Iterator[Tuple[tokens._TokenType, str]]:
         """
         Return an iterable of (tokentype, value) pairs generated from
         `text`. If `unfiltered` is set to `True`, the filtering mechanism
@@ -165,7 +171,10 @@ class Lexer:
                 yield tokens.Error, char
 
 
-def tokenize(sql, encoding=None):
+def tokenize(
+    sql: str | bytes | IO[str],
+    encoding: Optional[str] = None,
+) -> Iterator[Tuple[tokens._TokenType, str]]:
     """Tokenize sql.
 
     Tokenize *sql* using the :class:`Lexer` and return a 2-tuple stream
