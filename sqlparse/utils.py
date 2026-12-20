@@ -10,8 +10,10 @@ from __future__ import annotations
 import itertools
 import re
 from collections import deque
+from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Callable
+from typing import Any as _Any
 
 if TYPE_CHECKING:
     from sqlparse.sql import TokenList
@@ -87,7 +89,7 @@ def recurse(*cls: type) -> Callable[[Callable[..., None]], Callable[..., None]]:
     return wrap
 
 
-def imt(token, i=None, m=None, t=None):
+def imt(token: _Any, i: type | tuple[type, ...] | None = None, m: _Any = None, t: _Any = None) -> bool:
     """Helper function to simplify comparisons Instance, Match and TokenType
     :param token:
     :param i: Class or Tuple/List of Classes
@@ -114,13 +116,13 @@ def imt(token, i=None, m=None, t=None):
     return False
 
 
-def consume(iterator, n):
+def consume(iterator: Iterable[object], n: int | None) -> None:
     """Advance the iterator n-steps ahead. If n is none, consume entirely."""
     deque(itertools.islice(iterator, n), maxlen=0)
 
 
 @contextmanager
-def offset(filter_, n=0):
+def offset(filter_: _Any, n: int = 0) -> Iterator[None]:
     filter_.offset += n
     yield
     filter_.offset -= n
