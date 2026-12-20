@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import re
 
+from collections.abc import Iterator
+
 from sqlparse import tokens as T
 from sqlparse.utils import imt, remove_quotes
 
@@ -210,7 +212,7 @@ class TokenList(Token):
                 parent_pre = '   ' if last else '|  '
                 token._pprint_tree(max_depth, depth + 1, f, _pre + parent_pre)
 
-    def get_token_at_offset(self, offset):
+    def get_token_at_offset(self, offset: int):
         """Returns the token that is on position offset."""
         idx = 0
         for token in self.flatten():
@@ -219,7 +221,7 @@ class TokenList(Token):
                 return token
             idx = end
 
-    def flatten(self):
+    def flatten(self) -> Iterator[Token]:
         """Generator yielding ungrouped tokens.
 
         This method is recursively called for all child tokens.
@@ -230,7 +232,7 @@ class TokenList(Token):
             else:
                 yield token
 
-    def get_sublists(self):
+    def get_sublists(self) -> Iterator[TokenList]:
         for token in self.tokens:
             if token.is_group:
                 yield token
