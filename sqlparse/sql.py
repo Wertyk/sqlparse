@@ -435,15 +435,15 @@ class TokenList(Token):
         else:
             self.tokens.insert(nidx, token)
 
-    def has_alias(self):
+    def has_alias(self) -> bool:
         """Returns ``True`` if an alias is present."""
         return self.get_alias() is not None
 
-    def get_alias(self):
+    def get_alias(self) -> str | None:
         """Returns the alias for this identifier or ``None``."""
         return None
 
-    def get_name(self):
+    def get_name(self) -> str | None:
         """Returns the name of this identifier.
 
         This is either it's alias or it's real name. The returned valued can
