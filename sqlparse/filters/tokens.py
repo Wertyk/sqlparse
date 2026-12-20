@@ -5,17 +5,24 @@
 # This module is part of python-sqlparse and is released under
 # the BSD License: https://opensource.org/licenses/BSD-3-Clause
 
+from __future__ import annotations
+
+from collections.abc import Iterable, Iterator
+from typing import Optional, Tuple
+
 from sqlparse import tokens as T
 
 
 class _CaseFilter:
     ttype = None
 
-    def __init__(self, case=None):
+    def __init__(self, case: Optional[str] = None) -> None:
         case = case or 'upper'
         self.convert = getattr(str, case)
 
-    def process(self, stream):
+    def process(
+        self, stream: Iterable[Tuple[T._TokenType, str]]
+    ) -> Iterator[Tuple[T._TokenType, str]]:
         for ttype, value in stream:
             if ttype in self.ttype:
                 value = self.convert(value)
@@ -29,7 +36,9 @@ class KeywordCaseFilter(_CaseFilter):
 class IdentifierCaseFilter(_CaseFilter):
     ttype = T.Name, T.String.Symbol
 
-    def process(self, stream):
+    def process(
+        self, stream: Iterable[Tuple[T._TokenType, str]]
+    ) -> Iterator[Tuple[T._TokenType, str]]:
         for ttype, value in stream:
             if ttype in self.ttype and value.strip()[0] != '"':
                 value = self.convert(value)
