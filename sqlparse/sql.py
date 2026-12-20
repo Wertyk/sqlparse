@@ -480,7 +480,7 @@ class TokenList(Token):
 class Statement(TokenList):
     """Represents a SQL statement."""
 
-    def get_type(self):
+    def get_type(self) -> str:
         """Returns the type of a statement.
 
         The returned value is a string holding an upper-cased reprint of
@@ -490,7 +490,7 @@ class Statement(TokenList):
         Whitespaces and comments at the beginning of the statement
         are ignored.
         """
-        token = self.token_first(skip_cm=True)
+        token: Token | None = self.token_first(skip_cm=True)
         if token is None:
             # An "empty" statement that either has not tokens at all
             # or only whitespace tokens.
@@ -503,7 +503,7 @@ class Statement(TokenList):
             # The WITH keyword should be followed by either an Identifier or
             # an IdentifierList containing the CTE definitions;  the actual
             # DML keyword (e.g. SELECT, INSERT) will follow next.
-            tidx = self.token_index(token)
+            tidx: int | None = self.token_index(token)
             while tidx is not None:
                 tidx, token = self.token_next(tidx, skip_ws=True)
                 if isinstance(token, (Identifier, IdentifierList)):
