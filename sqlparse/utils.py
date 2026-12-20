@@ -129,7 +129,7 @@ def offset(filter_: _Any, n: int = 0) -> Iterator[None]:
 
 
 @contextmanager
-def indent(filter_, n=1):
+def indent(filter_: _Any, n: int = 1) -> Iterator[None]:
     filter_.indent += n
     yield
     filter_.indent -= n
