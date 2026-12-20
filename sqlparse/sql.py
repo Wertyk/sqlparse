@@ -60,7 +60,7 @@ class Token:
         'value',
     )
 
-    def __init__(self, ttype, value):
+    def __init__(self, ttype: T._TokenType | None, value: str):
         value = str(value)
         self.value = value
         self.ttype = ttype
@@ -71,14 +71,14 @@ class Token:
         self.is_newline = self.ttype in T.Newline
         self.normalized = value.upper() if self.is_keyword else value
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.value
 
     # Pending tokenlist __len__ bug fix
     # def __len__(self):
     #     return len(self.value)
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         cls = self._get_repr_name()
         value = self._get_repr_value()
 
