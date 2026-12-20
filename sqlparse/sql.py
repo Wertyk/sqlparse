@@ -99,7 +99,12 @@ class Token:
         """Resolve subgroups."""
         yield self
 
-    def match(self, ttype, values, regex=False):
+    def match(
+        self,
+        ttype: T._TokenType | None,
+        values,
+        regex: bool = False,
+    ) -> bool:
         """Checks whether the token matches the given arguments.
 
         *ttype* is a token type as defined in `sqlparse.tokens`. If it does
@@ -130,7 +135,7 @@ class Token:
 
         return self.normalized in values
 
-    def within(self, group_cls):
+    def within(self, group_cls: type[Token] | tuple[type[Token], ...]) -> bool:
         """Returns ``True`` if this token is within *group_cls*.
 
         Use this method for example to check if an identifier is within
@@ -143,7 +148,7 @@ class Token:
             parent = parent.parent
         return False
 
-    def is_child_of(self, other):
+    def is_child_of(self, other: Token) -> bool:
         """Returns ``True`` if this token is a direct child of *other*."""
         return self.parent == other
 
