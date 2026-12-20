@@ -110,7 +110,7 @@ class ReindentFilter:
 
         return tidx, token
 
-    def _split_kwds(self, tlist):
+    def _split_kwds(self, tlist: sql.TokenList) -> None:
         tidx, token = self._next_token(tlist)
         while token:
             pidx, prev_ = tlist.token_prev(tidx, skip_ws=False)
@@ -126,7 +126,7 @@ class ReindentFilter:
 
             tidx, token = self._next_token(tlist, tidx)
 
-    def _split_statements(self, tlist):
+    def _split_statements(self, tlist: sql.TokenList) -> None:
         ttypes = T.Keyword.DML, T.Keyword.DDL
         tidx, token = tlist.token_next_by(t=ttypes)
         while token:
@@ -140,7 +140,7 @@ class ReindentFilter:
                 tidx += 1
             tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
 
-    def _process(self, tlist):
+    def _process(self, tlist: sql.TokenList) -> None:
         func_name = f'_process_{type(tlist).__name__}'
         func = getattr(self, func_name.lower(), self._process_default)
         func(tlist)
