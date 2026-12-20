@@ -172,7 +172,7 @@ class ReindentFilter:
         self._last_func = tlist[0]
         self._process_default(tlist)
 
-    def _process_identifierlist(self, tlist):
+    def _process_identifierlist(self, tlist: sql.IdentifierList) -> None:
         identifiers = list(tlist.get_identifiers())
         if self.indent_columns:
             first = next(identifiers[0].flatten())
@@ -235,7 +235,7 @@ class ReindentFilter:
                         position = 0
         self._process_default(tlist)
 
-    def _process_case(self, tlist):
+    def _process_case(self, tlist: sql.Case) -> None:
         iterable = iter(tlist.get_cases())
         cond, _ = next(iterable)
         first = next(cond[0].flatten())
@@ -258,7 +258,7 @@ class ReindentFilter:
             if end_idx is not None and not self.compact:
                 tlist.insert_before(end_idx, self.nl())
 
-    def _process_values(self, tlist):
+    def _process_values(self, tlist: sql.TokenList) -> None:
         tlist.insert_before(0, self.nl())
         tidx, token = tlist.token_next_by(i=sql.Parenthesis)
         first_token = token
