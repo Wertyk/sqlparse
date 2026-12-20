@@ -523,12 +523,12 @@ def _group(tlist: sql.TokenList,
             f"Maximum number of tokens exceeded ({MAX_GROUPING_TOKENS})."
         )
 
-    tidx_offset = 0
+    tidx_offset: int = 0
     pidx, prev_ = None, None
     token_list = list(tlist)
 
     for idx, token in enumerate(token_list):
-        tidx = idx - tidx_offset
+        tidx: int = idx - tidx_offset
         if tidx < 0:  # tidx shouldn't get negative
             continue
 
