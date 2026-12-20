@@ -433,11 +433,11 @@ class TokenList(Token):
         """
         return self.get_alias() or self.get_real_name()
 
-    def get_real_name(self):
+    def get_real_name(self) -> str | None:
         """Returns the real name (object name) of this identifier."""
         return None
 
-    def get_parent_name(self):
+    def get_parent_name(self) -> str | None:
         """Return name of the parent object if any.
 
         A parent object is identified by the first occurring dot.
@@ -446,8 +446,9 @@ class TokenList(Token):
         _, prev_ = self.token_prev(dot_idx)
         return remove_quotes(prev_.value) if prev_ is not None else None
 
-    def _get_first_name(self, idx=None, reverse=False, keywords=False,
-                        real_name=False):
+    def _get_first_name(self, idx: int | None = None, reverse: bool = False,
+                        keywords: bool = False,
+                        real_name: bool = False):
         """Returns the name of the first token with a name"""
 
         tokens = self.tokens[idx:] if idx else self.tokens
