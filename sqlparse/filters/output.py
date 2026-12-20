@@ -16,14 +16,16 @@ from sqlparse import tokens as T
 class OutputFilter:
     varname_prefix = ''
 
-    def __init__(self, varname='sql'):
-        self.varname = self.varname_prefix + varname
-        self.count = 0
+    def __init__(self, varname: str = 'sql') -> None:
+        self.varname: str = self.varname_prefix + varname
+        self.count: int = 0
 
-    def _process(self, stream, varname, has_nl):
+    def _process(
+        self, stream: Iterable[sql.Token], varname: str, has_nl: bool
+    ) -> Generator[sql.Token, None, None]:
         raise NotImplementedError
 
-    def process(self, stmt):
+    def process(self, stmt: sql.Statement) -> sql.Statement:
         self.count += 1
         if self.count > 1:
             varname = f'{self.varname}{self.count}'
