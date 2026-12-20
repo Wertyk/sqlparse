@@ -374,7 +374,7 @@ def group_where(tlist):
 
 
 @recurse()
-def group_aliased(tlist):
+def group_aliased(tlist: sql.TokenList) -> None:
     I_ALIAS = (sql.Parenthesis, sql.Function, sql.Case, sql.Identifier,
                sql.Operation, sql.Comparison)
 
@@ -387,7 +387,7 @@ def group_aliased(tlist):
 
 
 @recurse(sql.Function)
-def group_functions(tlist):
+def group_functions(tlist: sql.TokenList) -> None:
     has_create = False
     has_table = False
     has_as = False
@@ -415,7 +415,7 @@ def group_functions(tlist):
 
 
 @recurse(sql.Identifier)
-def group_order(tlist):
+def group_order(tlist: sql.TokenList) -> None:
     """Group together Identifier and Asc/Desc token"""
     tidx, token = tlist.token_next_by(t=T.Keyword.Order)
     while token:
