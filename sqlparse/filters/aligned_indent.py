@@ -92,7 +92,7 @@ class AlignedIndentFilter:
                     max_cond_width - condition_width[i]))
                 tlist.insert_after(cond[-1], ws)
 
-    def _next_token(self, tlist, idx=-1):
+    def _next_token(self, tlist: sql.TokenList, idx: int | None = -1):
         split_words = T.Keyword, self.split_words, True
         tidx, token = tlist.token_next_by(m=split_words, idx=idx)
         # treat "BETWEEN x and y" as a single statement
@@ -102,7 +102,7 @@ class AlignedIndentFilter:
                 tidx, token = self._next_token(tlist, tidx)
         return tidx, token
 
-    def _split_kwds(self, tlist):
+    def _split_kwds(self, tlist: sql.TokenList) -> None:
         tidx, token = self._next_token(tlist)
         while token:
             # joins, group/order by are special case. only consider the first
@@ -118,7 +118,7 @@ class AlignedIndentFilter:
             tidx += 1
             tidx, token = self._next_token(tlist, tidx)
 
-    def _process_default(self, tlist):
+    def _process_default(self, tlist: sql.TokenList) -> None:
         self._split_kwds(tlist)
         # process any sub-sub statements
         for sgroup in tlist.get_sublists():
