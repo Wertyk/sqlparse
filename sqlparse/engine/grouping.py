@@ -141,7 +141,7 @@ def group_tzcasts(tlist: sql.TokenList) -> None:
     _group(tlist, sql.Identifier, match, valid_prev, valid_next, post)
 
 
-def group_typed_literal(tlist):
+def group_typed_literal(tlist: sql.TokenList) -> None:
     # definitely not complete, see e.g.:
     # https://docs.microsoft.com/en-us/sql/odbc/reference/appendixes/interval-literal-syntax
     # https://docs.microsoft.com/en-us/sql/odbc/reference/appendixes/interval-literals
@@ -171,7 +171,7 @@ def group_typed_literal(tlist):
            post, extend=True)
 
 
-def group_period(tlist):
+def group_period(tlist: sql.TokenList) -> None:
     def match(token):
         for ttype, value in ((T.Punctuation, '.'),
                              (T.Operator, '->'),
@@ -201,7 +201,7 @@ def group_period(tlist):
     _group(tlist, sql.Identifier, match, valid_prev, valid_next, post)
 
 
-def group_as(tlist):
+def group_as(tlist: sql.TokenList) -> None:
     def match(token):
         return token.is_keyword and token.normalized == 'AS'
 
