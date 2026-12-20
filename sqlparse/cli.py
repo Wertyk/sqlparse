@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections.abc import Sequence
 from io import TextIOWrapper
 
 import sqlparse
@@ -225,7 +226,7 @@ def _process_file(filename: str, args: argparse.Namespace) -> int:
     return 0
 
 
-def main(args=None) -> int:
+def main(args: Sequence[str] | argparse.Namespace | None = None) -> int:
     parser = create_parser()
     args = parser.parse_args(args)
 
