@@ -84,13 +84,13 @@ class StripCommentsFilter:
 
 
 class StripWhitespaceFilter:
-    def _stripws(self, tlist):
+    def _stripws(self, tlist: sql.TokenList) -> None:
         func_name = f'_stripws_{type(tlist).__name__}'
         func = getattr(self, func_name.lower(), self._stripws_default)
         func(tlist)
 
     @staticmethod
-    def _stripws_default(tlist):
+    def _stripws_default(tlist: sql.TokenList) -> None:
         last_was_ws = False
         is_first_char = True
         for token in tlist.tokens:
@@ -99,7 +99,7 @@ class StripWhitespaceFilter:
             last_was_ws = token.is_whitespace
             is_first_char = False
 
-    def _stripws_identifierlist(self, tlist):
+    def _stripws_identifierlist(self, tlist: sql.TokenList) -> None:
         # Removes newlines before commas, see issue140
         last_nl = None
         for token in list(tlist.tokens):
