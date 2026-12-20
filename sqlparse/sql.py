@@ -152,7 +152,7 @@ class Token:
         """Returns ``True`` if this token is a direct child of *other*."""
         return self.parent == other
 
-    def has_ancestor(self, other):
+    def has_ancestor(self, other: Token) -> bool:
         """Returns ``True`` if *other* is in this tokens ancestry."""
         parent = self.parent
         while parent:
