@@ -177,6 +177,6 @@ class StripTrailingSemicolonFilter:
 
 class SerializerUnicode:
     @staticmethod
-    def process(stmt):
+    def process(stmt: sql.TokenList) -> str:
         lines = split_unquoted_newlines(stmt)
         return '\n'.join(line.rstrip() for line in lines)
