@@ -5,15 +5,18 @@
 # This module is part of python-sqlparse and is released under
 # the BSD License: https://opensource.org/licenses/BSD-3-Clause
 
+from __future__ import annotations
+
 from sqlparse import sql
 from sqlparse import tokens as T
 from sqlparse.utils import indent, offset
 
 
 class ReindentFilter:
-    def __init__(self, width=2, char=' ', wrap_after=0, n='\n',
-                 comma_first=False, indent_after_first=False,
-                 indent_columns=False, compact=False):
+    def __init__(self, width: int = 2, char: str = ' ', wrap_after: int = 0,
+                 n: str = '\n', comma_first: bool = False,
+                 indent_after_first: bool = False,
+                 indent_columns: bool = False, compact: bool = False) -> None:
         self.n = n
         self.width = width
         self.char = char
@@ -28,10 +31,10 @@ class ReindentFilter:
         self._last_func = None
 
     @property
-    def leading_ws(self):
+    def leading_ws(self) -> int:
         return self.offset + self.indent * self.width
 
-    def _current_line_len(self, token):
+    def _current_line_len(self, token: sql.Token) -> int:
         """Returns the width of what's already emitted on *token*'s line.
 
         The tokens preceding *token* are visited last one first, so the walk
