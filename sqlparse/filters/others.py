@@ -140,7 +140,7 @@ class StripWhitespaceFilter:
 
 class SpacesAroundOperatorsFilter:
     @staticmethod
-    def _process(tlist):
+    def _process(tlist: sql.TokenList) -> None:
 
         ttypes = (T.Operator, T.Comparison)
         tidx, token = tlist.token_next_by(t=ttypes)
@@ -157,7 +157,7 @@ class SpacesAroundOperatorsFilter:
             # assert tlist.token_index(token) == tidx
             tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
 
-    def process(self, stmt):
+    def process(self, stmt: sql.TokenList) -> sql.TokenList:
         [self.process(sgroup) for sgroup in stmt.get_sublists()]
         SpacesAroundOperatorsFilter._process(stmt)
         return stmt
@@ -165,7 +165,7 @@ class SpacesAroundOperatorsFilter:
 
 class StripTrailingSemicolonFilter:
 
-    def process(self, stmt):
+    def process(self, stmt: sql.TokenList) -> sql.TokenList:
         while stmt.tokens and (stmt.tokens[-1].is_whitespace
                                or stmt.tokens[-1].value == ';'):
             stmt.tokens.pop()
