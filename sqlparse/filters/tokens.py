@@ -46,11 +46,13 @@ class IdentifierCaseFilter(_CaseFilter):
 
 
 class TruncateStringFilter:
-    def __init__(self, width, char):
+    def __init__(self, width: int, char: str) -> None:
         self.width = width
         self.char = char
 
-    def process(self, stream):
+    def process(
+        self, stream: Iterable[Tuple[T._TokenType, str]]
+    ) -> Iterator[Tuple[T._TokenType, str]]:
         for ttype, value in stream:
             if ttype != T.Literal.String.Single:
                 yield ttype, value
