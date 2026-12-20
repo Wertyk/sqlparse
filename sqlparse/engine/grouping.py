@@ -265,7 +265,7 @@ def group_identifier(tlist):
 
 
 @recurse(sql.Over)
-def group_over(tlist):
+def group_over(tlist: sql.TokenList) -> None:
     tidx, token = tlist.token_next_by(m=sql.Over.M_OPEN)
     while token:
         nidx, next_ = tlist.token_next(tidx)
@@ -274,7 +274,7 @@ def group_over(tlist):
         tidx, token = tlist.token_next_by(m=sql.Over.M_OPEN, idx=tidx)
 
 
-def group_arrays(tlist):
+def group_arrays(tlist: sql.TokenList) -> None:
     sqlcls = sql.SquareBrackets, sql.Identifier, sql.Function
     ttypes = T.Name, T.String.Symbol
 
@@ -294,7 +294,7 @@ def group_arrays(tlist):
            valid_prev, valid_next, post, extend=True, recurse=False)
 
 
-def group_operator(tlist):
+def group_operator(tlist: sql.TokenList) -> None:
     ttypes = T_NUMERICAL + T_STRING + T_NAME
     sqlcls = (sql.SquareBrackets, sql.Parenthesis, sql.Function,
               sql.Identifier, sql.Operation, sql.TypedLiteral)
