@@ -218,7 +218,7 @@ def group_as(tlist: sql.TokenList) -> None:
     _group(tlist, sql.Identifier, match, valid_prev, valid_next, post)
 
 
-def group_assignment(tlist):
+def group_assignment(tlist: sql.TokenList) -> None:
     def match(token):
         return token.match(T.Assignment, ':=')
 
@@ -235,7 +235,7 @@ def group_assignment(tlist):
     _group(tlist, sql.Assignment, match, valid_prev, valid_next, post)
 
 
-def group_comparison(tlist):
+def group_comparison(tlist: sql.TokenList) -> None:
     sqlcls = (sql.Parenthesis, sql.Function, sql.Identifier,
               sql.Operation, sql.TypedLiteral)
     ttypes = T_NUMERICAL + T_STRING + T_NAME
@@ -255,7 +255,7 @@ def group_comparison(tlist):
 
 
 @recurse(sql.Identifier)
-def group_identifier(tlist):
+def group_identifier(tlist: sql.TokenList) -> None:
     ttypes = (T.String.Symbol, T.Name)
 
     tidx, token = tlist.token_next_by(t=ttypes)
