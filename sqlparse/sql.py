@@ -702,7 +702,7 @@ class Case(TokenList):
 class Function(NameAliasMixin, TokenList):
     """A function or procedure call."""
 
-    def get_parameters(self):
+    def get_parameters(self) -> list[Token] | Iterator[Token]:
         """Return a list of parameters."""
         parenthesis = self.token_next_by(i=Parenthesis)[1]
         result = []
@@ -714,7 +714,7 @@ class Function(NameAliasMixin, TokenList):
                 result.append(token)
         return result
 
-    def get_window(self):
+    def get_window(self) -> Token | None:
         """Return the window if it exists."""
         over_clause = self.token_next_by(i=Over)
         if not over_clause:
