@@ -15,6 +15,7 @@ import re
 # It's separated from the rest of pygments to increase performance
 # and to allow some customizations.
 from collections.abc import Iterator
+from collections.abc import Callable
 from io import TextIOBase
 from threading import Lock
 from typing import IO, Optional, Tuple
@@ -49,7 +50,7 @@ class Lexer:
     #   default_instance part needing to change interface.
 
     @classmethod
-    def get_default_instance(cls):
+    def get_default_instance(cls) -> Lexer:
         """Returns the lexer instance used internally
         by the sqlparse core functions."""
         with cls._lock:
@@ -58,7 +59,7 @@ class Lexer:
                 cls._default_instance.default_initialization()
         return cls._default_instance
 
-    def default_initialization(self):
+    def default_initialization(self) -> None:
         """Initialize the lexer with default dictionaries.
         Useful if you need to revert custom syntax settings."""
         self.clear()
@@ -73,13 +74,13 @@ class Lexer:
         self.add_keywords(keywords.KEYWORDS_BIGQUERY)
         self.add_keywords(keywords.KEYWORDS)
 
-    def clear(self):
+    def clear(self) -> None:
         """Clear all syntax configurations.
         Useful if you want to load a reduced set of syntax configurations.
         After this call, regexps and keyword dictionaries need to be loaded
         to make the lexer functional again."""
-        self._SQL_REGEX = []
-        self._keywords = []
+        self._SQL_REGEX: list[tuple[Callable[[str, int], Optional[re.Match[str]]], object]] = []
+        self._keywords: list[dict[str, tokens._TokenType]] = []
 
     def set_SQL_REGEX(self, SQL_REGEX: list[tuple[str, object]]) -> None:
         """Set the list of regex that will parse the SQL."""
