@@ -81,7 +81,7 @@ class Lexer:
         self._SQL_REGEX = []
         self._keywords = []
 
-    def set_SQL_REGEX(self, SQL_REGEX):
+    def set_SQL_REGEX(self, SQL_REGEX: list[tuple[str, object]]) -> None:
         """Set the list of regex that will parse the SQL."""
         FLAGS = re.IGNORECASE | re.UNICODE
         self._SQL_REGEX = [
@@ -89,12 +89,12 @@ class Lexer:
             for rx, tt in SQL_REGEX
         ]
 
-    def add_keywords(self, keywords):
+    def add_keywords(self, keywords: dict[str, tokens._TokenType]) -> None:
         """Add keyword dictionaries. Keywords are looked up in the same order
         that dictionaries were added."""
         self._keywords.append(keywords)
 
-    def is_keyword(self, value):
+    def is_keyword(self, value: str) -> Tuple[tokens._TokenType, str]:
         """Checks for a keyword.
 
         If the given value is in one of the KEYWORDS_* dictionary
