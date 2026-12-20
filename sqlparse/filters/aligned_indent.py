@@ -5,6 +5,8 @@
 # This module is part of python-sqlparse and is released under
 # the BSD License: https://opensource.org/licenses/BSD-3-Clause
 
+from __future__ import annotations
+
 from sqlparse import sql
 from sqlparse import tokens as T
 from sqlparse.utils import indent, offset
@@ -46,7 +48,7 @@ class AlignedIndentFilter:
         # process the main query body
         self._process(sql.TokenList(tlist.tokens))
 
-    def _process_parenthesis(self, tlist):
+    def _process_parenthesis(self, tlist: sql.TokenList) -> None:
         # if this isn't a subquery, don't re-indent
         _, token = tlist.token_next_by(m=(T.DML, 'SELECT'))
         if token is not None:
@@ -58,14 +60,14 @@ class AlignedIndentFilter:
             # de-indent last parenthesis
             tlist.insert_before(tlist[-1], self.nl())
 
-    def _process_identifierlist(self, tlist):
+    def _process_identifierlist(self, tlist: sql.IdentifierList) -> None:
         # columns being selected
         identifiers = list(tlist.get_identifiers())
         identifiers.pop(0)
         [tlist.insert_before(token, self.nl()) for token in identifiers]
         self._process_default(tlist)
 
-    def _process_case(self, tlist):
+    def _process_case(self, tlist: sql.Case) -> None:
         offset_ = len('case ') + len('when ')
         cases = tlist.get_cases(skip_ws=True)
         # align the end as well
