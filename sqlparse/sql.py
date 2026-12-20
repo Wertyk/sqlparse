@@ -7,6 +7,8 @@
 
 """This module contains classes representing syntactical elements of SQL."""
 
+from __future__ import annotations
+
 import re
 
 from sqlparse import tokens as T
@@ -16,7 +18,7 @@ from sqlparse.utils import imt, remove_quotes
 class NameAliasMixin:
     """Implements get_real_name and get_alias."""
 
-    def get_real_name(self):
+    def get_real_name(self) -> str | None:
         """Returns the real name (object name) of this identifier."""
         # a.b.c -> real name is the component after the *last* dot
         dot_idx = None
