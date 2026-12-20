@@ -89,16 +89,16 @@ class Token:
         return "<{cls} {q}{value}{q} at 0x{id:2X}>".format(
             id=id(self), **locals())
 
-    def _get_repr_name(self):
+    def _get_repr_name(self) -> str:
         return str(self.ttype).split('.')[-1]
 
-    def _get_repr_value(self):
+    def _get_repr_value(self) -> str:
         raw = str(self)
         if len(raw) > 7:
             raw = raw[:6] + '...'
         return re.sub(r'\s+', ' ', raw)
 
-    def flatten(self):
+    def flatten(self) -> Iterator[Token]:
         """Resolve subgroups."""
         yield self
 
