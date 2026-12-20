@@ -7,11 +7,18 @@
 
 """SQL formatter"""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from sqlparse import filters
 from sqlparse.exceptions import SQLParseError
 
+if TYPE_CHECKING:
+    from sqlparse.engine import FilterStack
 
-def validate_options(options):
+
+def validate_options(options: dict[str, Any]) -> dict[str, Any]:
     """Validates options."""
     kwcase = options.get('keyword_case')
     if kwcase not in [None, 'upper', 'lower', 'capitalize']:
@@ -134,7 +141,9 @@ def validate_options(options):
     return options
 
 
-def build_filter_stack(stack, options):
+def build_filter_stack(
+    stack: FilterStack, options: dict[str, Any]
+):
     """Setup and return a filter stack.
 
     Args:
@@ -193,7 +202,8 @@ def build_filter_stack(stack, options):
     if options.get('output_format'):
         frmt = options['output_format']
         if frmt.lower() == 'php':
-            fltr = filters.OutputPHPFilter()
+            fltr: filters.OutputPHPFilter | filters.OutputPythonFilter | None = (
+                filters.OutputPHPFilter())
         elif frmt.lower() == 'python':
             fltr = filters.OutputPythonFilter()
         else:
