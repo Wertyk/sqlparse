@@ -103,11 +103,11 @@ def group_for(tlist: sql.TokenList) -> None:
     _group_matching(tlist, sql.For)
 
 
-def group_begin(tlist):
+def group_begin(tlist: sql.TokenList) -> None:
     _group_matching(tlist, sql.Begin)
 
 
-def group_typecasts(tlist):
+def group_typecasts(tlist: sql.TokenList) -> None:
     def match(token):
         return token.match(T.Punctuation, '::')
 
@@ -121,7 +121,7 @@ def group_typecasts(tlist):
     _group(tlist, sql.Identifier, match, valid_prev, valid_next, post)
 
 
-def group_tzcasts(tlist):
+def group_tzcasts(tlist: sql.TokenList) -> None:
     def match(token):
         return token.ttype == T.Keyword.TZCast
 
